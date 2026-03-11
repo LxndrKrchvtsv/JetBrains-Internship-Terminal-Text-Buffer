@@ -21,6 +21,8 @@ public enum TerminalColor {
 
 	private final int code;
 
+	private static final TerminalColor[] VALUES = values();
+
 	TerminalColor(int code) {
 		this.code = code;
 	}
@@ -29,10 +31,8 @@ public enum TerminalColor {
 		return code;
 	}
 
-	private static final TerminalColor[] VALUES = values();
-
 	public static TerminalColor fromCode(int code) {
-		if(code >= 0 && code < VALUES.length) {
+		if (code >= 0 && code < VALUES.length) {
 			return VALUES[code];
 		}
 
