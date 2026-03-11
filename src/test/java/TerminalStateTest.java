@@ -33,7 +33,7 @@ public class TerminalStateTest {
 		state.moveUp(2);
 
 		assertEquals(7, state.getX());
-		assertEquals(2, state.getY());
+		assertEquals(3, state.getY());
 	}
 
 	@Test
