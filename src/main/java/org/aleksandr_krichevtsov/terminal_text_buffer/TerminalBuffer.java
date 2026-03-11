@@ -118,4 +118,25 @@ public class TerminalBuffer {
 			writeChar(c);
 		}
 	}
+
+	public void fillCurrentLine(char c) {
+		TerminalLine currentLine = getScreenLine(state.getY());
+
+		currentLine.fill(c, state.getCurrentStyle());
+	}
+
+	public void insertEmptyLineAtBottom() {
+		scrollUp();
+	}
+
+	public void clearScreen() {
+		for (TerminalLine line : screenLines) {
+			line.clear();
+		}
+	}
+
+	public void clearScreenAndScrollback() {
+		clearScreen();
+		scrollbackLines.clear();
+	}
 }
