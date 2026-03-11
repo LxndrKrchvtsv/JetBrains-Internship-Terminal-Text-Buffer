@@ -1,6 +1,5 @@
 package org.aleksandr_krichevtsov.terminal_text_buffer;
 
-import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class TerminalLine {
@@ -15,14 +14,6 @@ public class TerminalLine {
 		this.styles = new int[width];
 
 		clear();
-	}
-
-	public char[] getChars() {
-		return chars;
-	}
-
-	public int[] getStyles() {
-		return styles;
 	}
 
 	public String getText() {
@@ -61,11 +52,11 @@ public class TerminalLine {
 		return ((long) droppedStyle << 32) | (droppedCharacter & 0xFFFFL);
 	}
 
-	private char charAt(int index) {
+	public char charAt(int index) {
 		return chars[index];
 	}
 
-	private int styleAt(int index) {
+	public int styleAt(int index) {
 		return styles[index];
 	}
 
