@@ -19,4 +19,32 @@ public class TerminalBufferTest {
 
 		assertEquals(expectedScreen, buffer.getEntireScreenContentAsString());
 	}
+
+	@Test
+	void shouldWriteAndWrapTextToNextLine() {
+		TerminalBuffer buffer = new TerminalBuffer(3, 2, 10);
+
+		buffer.write("ABCD");
+
+		String expectedScreen =
+				"ABC\n" +
+				"D  \n";
+
+		assertEquals(expectedScreen, buffer.getEntireScreenContentAsString());
+	}
+
+	@Test
+	void shouldScrollUpWhenWritingBeyondHeight() {
+		TerminalBuffer buffer = new TerminalBuffer(3, 2, 10);
+
+		buffer.write("111");
+		buffer.write("222");
+		buffer.write("3");
+
+		String expectedScreen =
+				"222\n" +
+				"3  \n";
+
+		assertEquals(expectedScreen, buffer.getEntireScreenContentAsString());
+	}
 }

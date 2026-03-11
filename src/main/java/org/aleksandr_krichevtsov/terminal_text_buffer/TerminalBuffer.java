@@ -48,4 +48,74 @@ public class TerminalBuffer {
 
 		return sb.toString();
 	}
+
+	public void setCurrentAttributes(TerminalColor fg,  TerminalColor bg, boolean bold, boolean italic, boolean underline) {
+		int packedStyle = CellStyle.pack(fg, bg, bold, italic, underline);
+
+		state.setCurrentStyle(packedStyle);
+	}
+
+	public void moveCursorRight(int n) {
+		state.moveRight(n);
+	}
+
+	public void moveCursorLeft(int n) {
+		state.moveLeft(n);
+	}
+
+	public void moveCursorUp(int n) {
+		state.moveUp(n);
+	}
+
+	public void moveCursorDown(int n) {
+		state.moveDown(n);
+	}
+
+	public void setCursor(int x, int y) {
+		state.setCursor(x, y);
+	}
+
+	public void scrollUp() {
+		TerminalLine topScrolledLine = screenLines.removeFirst();
+
+		if (maxScrollBack > 0) {
+			if (scrollbackLines.size() == maxScrollBack) {
+				scrollbackLines.removeFirst();
+			}
+
+			scrollbackLines.addLast(topScrolledLine);
+		}
+
+		TerminalLine newLine = new TerminalLine(width);
+		newLine.clear(state.getCurrentStyle());
+		screenLines.addLast(newLine);
+	}
+
+	private void writeChar(char c) {
+		int currentX = state.getX();
+		int currentY = state.getY();
+
+		TerminalLine currentLine = getScreenLine(currentY);
+		currentLine.set(currentX, c, state.getCurrentStyle());
+
+		currentX++;
+
+		if (currentX >= width) {
+			currentX = 0;
+			currentY++;
+
+			if (currentY >= height) {
+				scrollUp();
+				currentY = height - 1;
+			}
+		}
+
+		state.setCursor(currentX, currentY);
+	}
+
+	public void write(String text) {
+		for  (char c : text.toCharArray()) {
+			writeChar(c);
+		}
+	}
 }

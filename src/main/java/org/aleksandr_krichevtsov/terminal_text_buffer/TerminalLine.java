@@ -34,6 +34,11 @@ public class TerminalLine {
 		Arrays.fill(chars, DEFAULT_CHAR_VALUE);
 	}
 
+	public void clear(int style) {
+		Arrays.fill(styles, style);
+		Arrays.fill(chars, DEFAULT_CHAR_VALUE);
+	}
+
 	public void set(int index, char character, int style) {
 		chars[index] = character;
 		styles[index] = style;
